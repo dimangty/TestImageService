@@ -16,7 +16,10 @@ class ImageViewModel {
     private val _state = MutableStateFlow(ImageState())
     val state: StateFlow<ImageState> = _state.asStateFlow()
     
-    suspend fun loadImage(url: String, key: String) {
+    suspend fun loadImage() {
+        val url = "https://avatars.mds.yandex.net/i?id=20b083a52271381ed67675e327630c3a4d475601-4277590-images-thumbs&n=13"
+        val key = "test_image"
+        
         _state.value = _state.value.copy(isLoading = true, error = null)
         
         val result = imageService.loadAndSaveImage(url, key)

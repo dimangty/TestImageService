@@ -34,11 +34,8 @@ fun App() {
     val state by viewModel.state.collectAsState()
     val coroutineScope = rememberCoroutineScope()
     
-    val hardcodedImageUrl = "https://picsum.photos/300/200"
-    val imageKey = "test_image"
-    
     LaunchedEffect(Unit) {
-        viewModel.loadImageFromCache(imageKey)
+        viewModel.loadImageFromCache("test_image")
     }
     
     MaterialTheme {
@@ -81,7 +78,7 @@ fun App() {
             Button(
                 onClick = {
                     coroutineScope.launch {
-                        viewModel.loadImage(hardcodedImageUrl, imageKey)
+                        viewModel.loadImage()
                     }
                 }
             ) {
